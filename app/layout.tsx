@@ -10,8 +10,9 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Settings } from "@/components/settings";
 import { Preloader } from "@/components/preloader";
-const analyticsDomain = process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN;
+const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 const analyticsScriptUrl = process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT_URL;
+const analyticsDomain = process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN;
 
 const siteUrl = "https://1xcoder.vercel.app";
 
@@ -127,7 +128,13 @@ export default function RootLayout({ children }) {
           <Providers>{children}</Providers>
         </main>
         <Footer />
-        {analyticsDomain && analyticsScriptUrl ? (
+        {umamiWebsiteId && analyticsScriptUrl ? (
+          <Script
+            src={analyticsScriptUrl}
+            data-website-id={umamiWebsiteId}
+            strategy="afterInteractive"
+          />
+        ) : analyticsDomain && analyticsScriptUrl ? (
           <Script
             src={analyticsScriptUrl}
             data-domain={analyticsDomain}
