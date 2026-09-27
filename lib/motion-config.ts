@@ -40,13 +40,12 @@ export const STAGGER_CONTAINER: Variants = {
 };
 
 export const FADE_UP_VARIANT: Variants = {
-  hidden: { opacity: 0, y: 16, filter: "blur(4px)" },
+  hidden: { opacity: 0, y: 14 },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: {
-      duration: 0.5,
+      duration: 0.35,
       ease: [0.25, 0.4, 0.25, 1] as const,
     },
   },
@@ -57,8 +56,44 @@ export const FADE_IN_VARIANT: Variants = {
   show: {
     opacity: 1,
     transition: {
-      duration: 0.4,
+      duration: 0.35,
       ease: "easeOut",
+    },
+  },
+};
+
+export const FADE_DOWN_VARIANT: Variants = {
+  hidden: { opacity: 0, y: -14 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.35,
+      ease: [0.25, 0.4, 0.25, 1] as const,
+    },
+  },
+};
+
+export const REVEAL_UP_VARIANT: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: [0.25, 0.4, 0.25, 1] as const,
+    },
+  },
+};
+
+export const REVEAL_DOWN_VARIANT: Variants = {
+  hidden: { opacity: 0, y: -16 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: [0.25, 0.4, 0.25, 1] as const,
     },
   },
 };

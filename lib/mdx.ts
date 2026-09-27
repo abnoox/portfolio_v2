@@ -40,19 +40,23 @@ export async function getFileBySlug(type, slug) {
   };
 }
 
-export async function getAllFilesFrontMatter(type) {
+export async function getAllFilesFrontMatter(
+  type: string
+): Promise<Record<string, any>[]> {
   const files = fs.readdirSync(path.join(root, "data", type));
 
-  return files.reduce((allPosts, postSlug) => {
+  return files.reduce<Record<string, any>[]>((allPosts, postSlug) => {
     const source = fs.readFileSync(
       path.join(root, "data", type, postSlug),
       "utf8"
     );
-    const { data } = matter(source);
+    const { data, content } = matter(source);
+    const readStats = readingTime(content);
 
     return [
       {
         ...data,
+        readingTime: readStats.text,
         slug: postSlug.replace(".mdx", ""),
       },
       ...allPosts,

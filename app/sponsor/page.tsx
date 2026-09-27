@@ -24,9 +24,9 @@ export default async function SponsorsPage() {
           <span className="text-foreground/45 font-mono text-[12px] font-medium tracking-[0.2em] uppercase">
             SPONSOR
           </span>
-          <div className="text-foreground text-base leading-relaxed">
-            I build and share open-source tools, full-stack projects, and
-            developer tutorials on{" "}
+          <p className="text-foreground text-base leading-relaxed">
+            I create and share open source software, full stack projects, and
+            technical experiments on{" "}
             <LinkPreview url="https://github.com/1xcoder-1">
               GitHub
             </LinkPreview>{" "}
@@ -34,13 +34,13 @@ export default async function SponsorsPage() {
             <LinkPreview url="https://linkedin.com/in/1xcoder">
               LinkedIn
             </LinkPreview>
-            . I enjoy testing out and featuring great developer tools.
-          </div>
-          <div className="text-foreground/80 text-base leading-relaxed">
-            If you think your software or product is a good fit, valuable and
-            useful, please reach out to me at{" "}
+            . I love discovering and highlighting well crafted developer tools.
+          </p>
+          <p className="text-foreground/80 text-base leading-relaxed">
+            If you are building a product that brings genuine value to engineers
+            and creators, feel free to reach out to me at{" "}
             <CopyEmailInline>my email</CopyEmailInline>.
-          </div>
+          </p>
         </div>
         <DottedSeparator className="my-8" />
         <Focus />

@@ -173,6 +173,19 @@ export const GeeksforGeeksIcon = (props: React.SVGProps<SVGSVGElement>) => {
   );
 };
 
+export const YouTubeIcon = (props: React.SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      {...props}
+    >
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  );
+};
+
 export const GDGIcon = (props: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
@@ -203,4 +216,31 @@ export const FirebaseIcon = (props: React.SVGProps<SVGSVGElement>) => {
     </svg>
   );
 };
+
+export const PandasIcon = (props: React.SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      {...props}
+    >
+      <path d="M13 2v6h3V2h-3zM8 5v6h3V5H8zm-5 4v13h3V9H3zm5 5v8h3v-8H8zm5-2v10h3V12h-3zm5-3v13h3V9h-3z" />
+    </svg>
+  );
+};
+
+export const NumpyIcon = (props: React.SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      {...props}
+    >
+      <path d="M4 4h3.5v5.5L14.5 4H18v16h-3.5v-5.5L7.5 20H4V4zm3.5 4.5v7l7-5V5l-7 3.5z" />
+    </svg>
+  );
+};
+
 

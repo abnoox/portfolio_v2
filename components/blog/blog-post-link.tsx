@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IconClock } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { formatPostDate } from "@/lib/format-post-date";
 
@@ -8,6 +9,7 @@ export type BlogPostLinkProps = {
   publishedAt: string;
   summary?: string;
   image?: string;
+  readingTime?: string;
   className?: string;
 };
 
@@ -17,40 +19,64 @@ export function BlogPostLink({
   publishedAt,
   summary,
   image,
+  readingTime,
   className,
 }: BlogPostLinkProps) {
   return (
     <Link
       href={`/blog/${slug}`}
       className={cn(
-        "group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 rounded-2xl p-3 sm:p-4 -mx-3 transition-colors duration-200 hover:bg-neutral-100/70 dark:hover:bg-neutral-900/60 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800",
+        "group flex flex-col gap-3 py-2.5 transition-all cursor-pointer block",
         className,
       )}
     >
-      {image ? (
-        <div className="relative aspect-16/9 w-full sm:w-44 shrink-0 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
-          <img
-            src={image}
-            alt={title}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
-          />
+      {/* 1. Header Meta: Category Pill + Read Time on Left, Date on Right */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 font-mono text-xs text-foreground/50">
+          <span className="inline-flex items-center rounded bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 text-[11px] font-medium text-foreground/70 uppercase tracking-wider">
+            Article
+          </span>
+          <span className="text-foreground/30">•</span>
+          <span className="inline-flex items-center gap-1 text-[11px]">
+            <IconClock className="size-3 text-foreground/40" />
+            <span>{readingTime || "4 min read"}</span>
+          </span>
         </div>
+
+        <span className="font-mono text-xs text-foreground/45 shrink-0">
+          {formatPostDate(publishedAt)}
+        </span>
+      </div>
+
+      {/* 2. Main Title Line */}
+      <div className="pt-1">
+        <h3 className="text-[16px] md:text-[18px] font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
+          {title}
+        </h3>
+      </div>
+
+      {/* 3. Summary / Excerpt */}
+      {summary ? (
+        <p className="text-foreground/75 text-sm leading-relaxed max-w-2xl pt-0.5">
+          {summary}
+        </p>
       ) : null}
-      <div className="flex flex-1 flex-col gap-1.5 min-w-0">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-foreground text-base md:text-[17px] font-semibold tracking-tight group-hover:text-primary transition-colors line-clamp-1">
-            {title}
+
+      {/* 4. Bottom Footer: Topic Tags + Read Link */}
+      <div className="flex items-center justify-between gap-2 pt-2">
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-[11px] text-foreground/45 group-hover:text-foreground/70 transition-colors">
+            #engineering
           </span>
-          <span className="text-foreground/50 shrink-0 font-mono text-xs font-light">
-            {formatPostDate(publishedAt)}
+          <span className="font-mono text-[11px] text-foreground/45 group-hover:text-foreground/70 transition-colors">
+            #architecture
           </span>
         </div>
-        {summary ? (
-          <p className="text-foreground/65 text-xs md:text-sm line-clamp-2 leading-relaxed">
-            {summary}
-          </p>
-        ) : null}
+
+        <span className="inline-flex items-center gap-1 font-mono text-xs text-foreground/50 group-hover:text-primary transition-colors">
+          <span>read article</span>
+          <span className="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+        </span>
       </div>
     </Link>
   );

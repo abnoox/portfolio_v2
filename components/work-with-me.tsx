@@ -10,7 +10,7 @@ import {
   IconMail,
   IconBrandLinkedin,
   IconBrandGithub,
-  IconAppWindowFilled,
+  IconCalendarEvent,
 } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -58,16 +58,20 @@ export const WorkWithMe = () => {
       type: "copyEmail",
       email: "1xcoder@proton.me",
       boxClassName:
-        "bg-linear-to-b from-blue-500 to-blue-600 shadow-md shadow-blue-500/20",
-      skeleton: <IconMail className="size-4 text-white" />,
+        "bg-linear-to-b from-blue-400 to-blue-600 ring-offset-blue-500",
+      skeleton: (
+        <IconMail className="size-4 text-white drop-shadow-xl drop-shadow-black/40" />
+      ),
     },
     {
       title: "Hire me",
       description: "Let's build a modern web or mobile app for your business.",
       type: "cal",
       boxClassName:
-        "bg-linear-to-b from-orange-500 to-amber-600 shadow-md shadow-orange-500/20",
-      skeleton: <IconAppWindowFilled className="size-4 text-white" />,
+        "bg-linear-to-b from-orange-400 to-amber-600 ring-offset-orange-500",
+      skeleton: (
+        <IconCalendarEvent className="size-4 text-white drop-shadow-xl drop-shadow-black/40" />
+      ),
     },
     {
       title: "Connect on LinkedIn",
@@ -75,8 +79,10 @@ export const WorkWithMe = () => {
       type: "link",
       href: "https://linkedin.com/in/1xcoder",
       boxClassName:
-        "bg-linear-to-b from-sky-500 to-blue-700 shadow-md shadow-sky-500/20",
-      skeleton: <IconBrandLinkedin className="size-4 text-white" />,
+        "bg-linear-to-b from-sky-400 to-blue-600 ring-offset-sky-500",
+      skeleton: (
+        <IconBrandLinkedin className="size-4 text-white drop-shadow-xl drop-shadow-black/40" />
+      ),
     },
     {
       title: "Check my GitHub",
@@ -84,8 +90,10 @@ export const WorkWithMe = () => {
       type: "link",
       href: "https://github.com/1xcoder-1",
       boxClassName:
-        "bg-linear-to-b from-emerald-500 to-teal-700 shadow-md shadow-emerald-500/20",
-      skeleton: <IconBrandGithub className="size-4 text-white" />,
+        "bg-linear-to-b from-emerald-400 to-teal-600 ring-offset-emerald-500",
+      skeleton: (
+        <IconBrandGithub className="size-4 text-white drop-shadow-xl drop-shadow-black/40" />
+      ),
     },
   ];
 
@@ -101,17 +109,12 @@ export const WorkWithMe = () => {
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.2 }}
-      className="flex flex-col gap-5"
+      className="flex flex-col gap-4"
     >
-      <motion.span
-        variants={FADE_UP_VARIANT}
-        className="text-foreground/45 font-mono text-[12px] font-medium tracking-[0.2em] uppercase"
-      >
-        WORK WITH ME
-      </motion.span>
+      <Subheading>Work with me</Subheading>
       {mounted ? createPortal(toast, document.body) : null}
       <CalModal isOpen={isCalOpen} onClose={() => setIsCalOpen(false)} />
-      <div className="mt-1 flex flex-col gap-3.5">
+      <div className="mt-1 flex flex-col gap-3">
         {work.map((item) => {
           if (item.type === "cal") {
             return (
@@ -124,13 +127,9 @@ export const WorkWithMe = () => {
                 <button
                   type="button"
                   onClick={() => setIsCalOpen(true)}
-                  className="group flex w-full cursor-pointer items-center gap-3.5 py-1 text-left transition-colors"
+                  className="group flex w-full cursor-pointer items-center gap-3 py-1 text-left transition-colors"
                 >
-                  <div
-                    className={`flex size-8.5 shrink-0 items-center justify-center rounded-[10px] shadow-sm ring-1 ring-white/20 ${item.boxClassName}`}
-                  >
-                    {item.skeleton}
-                  </div>
+                  <Box className={item.boxClassName}>{item.skeleton}</Box>
                   <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-sm md:text-[15px]">
                     <span className="font-semibold text-foreground group-hover:text-primary transition-colors">
                       {item.title}
@@ -156,13 +155,9 @@ export const WorkWithMe = () => {
                 <button
                   type="button"
                   onClick={() => handleCopyEmail(item.email)}
-                  className="group flex w-full cursor-pointer items-center gap-3.5 py-1 text-left transition-colors"
+                  className="group flex w-full cursor-pointer items-center gap-3 py-1 text-left transition-colors"
                 >
-                  <div
-                    className={`flex size-8.5 shrink-0 items-center justify-center rounded-[10px] shadow-sm ring-1 ring-white/20 ${item.boxClassName}`}
-                  >
-                    {item.skeleton}
-                  </div>
+                  <Box className={item.boxClassName}>{item.skeleton}</Box>
                   <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-sm md:text-[15px]">
                     <span className="font-semibold text-foreground group-hover:text-primary transition-colors">
                       {item.title}
@@ -188,13 +183,9 @@ export const WorkWithMe = () => {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3.5 py-1 transition-colors"
+                className="group flex items-center gap-3 py-1 transition-colors"
               >
-                <div
-                  className={`flex size-8.5 shrink-0 items-center justify-center rounded-[10px] shadow-sm ring-1 ring-white/20 ${item.boxClassName}`}
-                >
-                  {item.skeleton}
-                </div>
+                <Box className={item.boxClassName}>{item.skeleton}</Box>
                 <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-sm md:text-[15px]">
                   <span className="font-semibold text-foreground group-hover:text-primary transition-colors">
                     {item.title}

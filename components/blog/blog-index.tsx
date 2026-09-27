@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { IconSearch } from "@tabler/icons-react";
 import { BlogPostLink } from "./blog-post-link";
+import { DottedSeparator } from "@/components/separator";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
 import { STAGGER_CONTAINER, FADE_UP_VARIANT } from "@/lib/motion-config";
@@ -13,6 +14,7 @@ export type BlogIndexPost = {
   publishedAt: string;
   summary?: string;
   image?: string;
+  readingTime?: string;
 };
 
 type BlogIndexProps = {
@@ -21,6 +23,10 @@ type BlogIndexProps = {
 
 export function BlogIndex({ posts }: BlogIndexProps) {
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
 
   const sorted = useMemo(
     () =>
@@ -34,7 +40,11 @@ export function BlogIndex({ posts }: BlogIndexProps) {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return sorted;
-    return sorted.filter((p) => p.title.toLowerCase().includes(q));
+    return sorted.filter(
+      (p) =>
+        p.title.toLowerCase().includes(q) ||
+        (p.summary && p.summary.toLowerCase().includes(q)),
+    );
   }, [sorted, query]);
 
   return (
@@ -42,8 +52,9 @@ export function BlogIndex({ posts }: BlogIndexProps) {
       variants={STAGGER_CONTAINER}
       initial="hidden"
       animate="show"
-      className="mt-6 flex flex-col gap-6"
+      className="flex flex-col gap-6"
     >
+      {/* Search Bar */}
       <motion.div variants={FADE_UP_VARIANT} className="relative">
         <label htmlFor="blog-search" className="sr-only">
           Search posts by title
@@ -67,26 +78,27 @@ export function BlogIndex({ posts }: BlogIndexProps) {
         />
       </motion.div>
 
-      <div>
+      {/* Blog Articles List */}
+      <motion.div
+        variants={STAGGER_CONTAINER}
+        initial="hidden"
+        animate="show"
+        className="flex flex-col pt-2"
+      >
         {!filtered.length ? (
           <p className="text-foreground/70 text-sm">
             No posts match that filter.
           </p>
         ) : (
-          <motion.ul
-            variants={STAGGER_CONTAINER}
-            initial="hidden"
-            animate="show"
-            className="flex flex-col gap-3"
-          >
-            <AnimatePresence mode="popLayout">
-              {filtered.map((post) => (
-                <motion.li
-                  key={post.slug}
+          <AnimatePresence mode="popLayout">
+            {filtered.map((post, index) => (
+              <React.Fragment key={post.slug}>
+                {index > 0 && <DottedSeparator className="my-6" />}
+                <motion.div
                   variants={FADE_UP_VARIANT}
                   layout
-                  whileHover={{ x: 3 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  whileHover={{ x: 2 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 >
                   <BlogPostLink
                     title={post.title}
@@ -94,13 +106,14 @@ export function BlogIndex({ posts }: BlogIndexProps) {
                     publishedAt={post.publishedAt}
                     summary={post.summary}
                     image={post.image}
+                    readingTime={post.readingTime}
                   />
-                </motion.li>
-              ))}
-            </AnimatePresence>
-          </motion.ul>
+                </motion.div>
+              </React.Fragment>
+            ))}
+          </AnimatePresence>
         )}
-      </div>
+      </motion.div>
     </motion.section>
   );
 }

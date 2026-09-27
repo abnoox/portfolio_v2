@@ -13,6 +13,8 @@ type HomeBlogPost = {
   slug: string;
   publishedAt: string;
   title: string;
+  readingTime?: string;
+  [key: string]: any;
 };
 
 export const metadata: Metadata = {
@@ -24,7 +26,8 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const posts = ((await getAllFilesFrontMatter("blog")) as HomeBlogPost[]).sort(
+  const rawPosts = await getAllFilesFrontMatter("blog");
+  const posts = (rawPosts as HomeBlogPost[]).sort(
     (a, b) =>
       new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );

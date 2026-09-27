@@ -194,12 +194,15 @@ export default async function InspirationPage() {
   return (
     <>
       <Container className="min-h-screen">
-        <div className="flex flex-col gap-5 pt-8 md:pt-10">
+        <div className="flex flex-col gap-7 pt-8 md:pt-10">
           <span className="text-foreground/45 font-mono text-[12px] font-medium tracking-[0.2em] uppercase">
             INSPIRATION
           </span>
           <p className="text-foreground text-base leading-relaxed">
-            I love discovering great things, whether it's a beautifully designed product, an inspiring person, or a website I keep coming back to. This is my collection of those gems I find on the internet and in the real world. Everything here has caught my attention and stuck with me for one reason or another.
+            A curated archive of standout websites, digital craft, and exceptional design engineering.
+          </p>
+          <p className="text-foreground/80 text-base leading-relaxed">
+            Things I discover across the internet that catch my attention for their typography, smooth interactions, or creative direction.
           </p>
         </div>
         <DottedSeparator className="my-8" />

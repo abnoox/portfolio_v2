@@ -25,11 +25,10 @@ export default async function BlogPage() {
             WRITING
           </span>
           <p className="text-foreground text-base leading-relaxed">
-            Notes on web development, full-stack architecture, and things I learn while building modern applications.
+            Reflections, technical breakdowns, and deep dives into engineering and software architecture.
           </p>
           <p className="text-foreground/80 text-base leading-relaxed">
-            I occasionally write here to document technical breakdowns,
-            patterns, and developer experiences.
+            A journal of lessons learned, patterns discovered, and thoughts on building resilient digital systems.
           </p>
         </div>
         <DottedSeparator className="my-8" />

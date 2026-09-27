@@ -11,20 +11,15 @@ export const Footer = () => {
         <Signature className="mx-auto h-9 w-auto text-foreground" inView={true} duration={2.2} />
         <div className="flex flex-col items-center gap-1.5">
           <p className="text-foreground/40 text-center text-sm text-balance">
-            Crafted with passion by Abdullah (1xcoder). Explore my{" "}
+            Crafted with passion by{" "}
             <LinkPreview url="https://github.com/1xcoder-1">
-              GitHub
-            </LinkPreview>{" "}
-            and{" "}
-            <LinkPreview url="https://1xcoder.vercel.app">
-              portfolio
-            </LinkPreview>{" "}
-            creations.
+              Abdullah (1xcoder)
+            </LinkPreview>
           </p>
-          <p className="text-foreground/40 text-sm text-balance">
+          <p className="text-foreground/40 text-center text-sm text-balance">
             Website heavily inspired by{" "}
-            <LinkPreview url="https://designerdada.com">
-              Akash Bhadange
+            <LinkPreview url="https://www.manuarora.in/">
+              Manu Arora
             </LinkPreview>
           </p>
         </div>
