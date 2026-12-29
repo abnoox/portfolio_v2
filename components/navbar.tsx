@@ -1,12 +1,11 @@
 "use client";
-import React from "react";
-import Image from "next/image";
-import { motion } from "motion/react";
-import { GENERAL_VARIANT, SPRING_CONFIG } from "@/lib/motion-config";
+
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion, useSpring } from "motion/react";
+import { WavingPerson } from "./waving-person";
 import { cn } from "@/lib/utils";
-import { DottedUnderline } from "./dotted-underline";
 
 function isActivePath(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -18,64 +17,131 @@ const links = [
   { title: "Inspiration", href: "/inspiration" },
   { title: "Projects", href: "/projects" },
   { title: "Blog", href: "/blog" },
-  { title: "Sponsor", href: "/sponsor" },
 ];
+
+const NAV_TILTS = [-1.4, 0.9, -0.7, 1.1, -0.8];
+
+function NavItem({
+  link,
+  active,
+  index,
+}: {
+  link: { title: string; href: string };
+  active: boolean;
+  index: number;
+}) {
+  const reduceMotion = useReducedMotion();
+  const rotate = useSpring(0, { stiffness: 320, damping: 22, mass: 0.5 });
+  const y = useSpring(0, { stiffness: 320, damping: 22, mass: 0.5 });
+  const scale = useSpring(1, { stiffness: 420, damping: 26, mass: 0.6 });
+  const [hovered, setHovered] = useState(false);
+  const tilt = NAV_TILTS[index % NAV_TILTS.length];
+
+  const reset = () => {
+    rotate.set(0);
+    y.set(0);
+    scale.set(1);
+    setHovered(false);
+  };
+
+  return (
+    <Link
+      href={link.href}
+      aria-current={active ? "page" : undefined}
+      onMouseEnter={() => {
+        setHovered(true);
+        scale.set(1.06);
+      }}
+      onMouseLeave={reset}
+      onFocus={() => {
+        setHovered(true);
+        scale.set(1.06);
+      }}
+      onBlur={reset}
+      onPointerMove={(event) => {
+        if (reduceMotion || event.pointerType === "touch") return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        const dx =
+          (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const dy =
+          (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+        rotate.set(Math.max(-1, Math.min(1, dx)) * 5);
+        y.set(Math.max(-1, Math.min(1, dy)) * -2);
+      }}
+      onPointerLeave={reset}
+      onPointerDown={() => scale.set(0.94)}
+      onPointerUp={() => scale.set(1.04)}
+      onPointerCancel={() => scale.set(1)}
+      className="nav-link nav-sticker relative inline-flex items-center justify-center font-pixel text-[11px] leading-none whitespace-nowrap outline-none focus-visible:ring-1 focus-visible:ring-foreground/40 sm:text-[13px]"
+      style={{
+        height: "1.5rem",
+        padding: "0 0.34rem",
+        borderRadius: "0.5rem",
+        border: `1.5px solid ${active ? "#2f6fff" : "#52525b"}`,
+        background: "#ffffff",
+        color: active || hovered ? "#18181b" : "#3f3f46",
+        fontWeight: 600,
+        boxShadow: active
+          ? "0 0 0 2.5px #ffffff, 0 2.5px 0 2.5px rgba(47,111,255,0.32), 0 3px 6px rgba(24,24,27,0.1)"
+          : hovered
+            ? "0 0 0 2.5px #ffffff, 0 3px 0 2.5px rgba(24,24,27,0.16), 0 5px 10px rgba(24,24,27,0.16)"
+            : "0 0 0 2.5px #ffffff, 0 2.5px 0 2.5px rgba(24,24,27,0.16), 0 3px 6px rgba(24,24,27,0.1)",
+        transform: `rotate(${tilt}deg) translateY(${hovered ? -2 : 0}px)`,
+        transition: "transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease",
+        touchAction: "manipulation",
+      }}
+    >
+      <motion.span
+        style={{ rotate, y, scale }}
+        className="relative z-10 inline-flex items-center"
+      >
+        {link.title}
+      </motion.span>
+    </Link>
+  );
+}
 
 export const Navbar = () => {
   const pathname = usePathname();
+  const isBlogArticle = pathname?.startsWith("/blog/");
+  if (isBlogArticle) return null;
 
   return (
-    <nav className="mx-auto flex max-w-2xl flex-col items-start gap-5 px-4 pt-6 md:pt-10">
-      <div className="flex items-center gap-2 perspective-distant">
-        <motion.div
-          variants={GENERAL_VARIANT}
-          initial="initial"
-          animate="animate"
-          exit="exit"
-          transition={SPRING_CONFIG}
-          className="rounded-md bg-white shadow-md dark:bg-neutral-800"
+    <header className="relative z-40 px-2 pt-[86px] md:pt-[80px]">
+      <div className="nav-frame mx-auto flex h-12 max-w-[768px] items-center justify-between gap-2 border-x border-edge px-2 sm:gap-4">
+        <span className="grid-cross left" aria-hidden="true" />
+        <span className="grid-cross right" aria-hidden="true" />
+        <span className="grid-cross left" aria-hidden="true" style={{ top: "auto", bottom: "-6px" }} />
+        <span className="grid-cross right" aria-hidden="true" style={{ top: "auto", bottom: "-6px" }} />
+        <Link
+          href="/"
+          aria-label="Home"
+          className="group shrink-0 rounded-full transition-transform duration-300 ease-out active:scale-95"
         >
-          <Image
-            src="/logo.png"
-            alt="1xcoder"
-            width={40}
-            height={40}
-            className="aspect-square size-6 rounded-md shadow-2xl object-cover"
-          />
-        </motion.div>
-        <h1 className="text-foreground text-xl font-medium tracking-tight md:text-2xl">
-          Abdullah{" "}
-          <span className="text-foreground/50 font-normal">aka</span>{" "}
-          <span className="font-normal italic">1xcoder</span>
-        </h1>
+          <span
+            className="font-pixel inline-flex size-[30px] -rotate-3 items-center justify-center rounded-full border-[1.5px] border-[#52525b] bg-white text-[11px] leading-none font-semibold text-[#18181b] transition-transform duration-300 ease-out group-hover:rotate-0 group-hover:scale-105"
+            style={{
+              boxShadow:
+                "0 0 0 2.5px #ffffff, 0 2.5px 0 2.5px rgba(24,24,27,0.16), 0 3px 6px rgba(24,24,27,0.1)",
+            }}
+          >
+            <WavingPerson />
+          </span>
+        </Link>
+
+        <div className="flex-1" />
+
+        <nav className="flex items-center gap-1 sm:gap-2">
+          {links.map((link, index) => (
+            <NavItem
+              key={link.href}
+              link={link}
+              index={index}
+              active={isActivePath(pathname, link.href)}
+            />
+          ))}
+        </nav>
       </div>
-      <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm md:text-[15px]">
-        {links.map((link) => {
-           const active = isActivePath(pathname, link.href);
-           return (
-             <Link
-               key={link.href}
-               href={link.href}
-               className={cn(
-                 "group relative pb-0.5 transition-colors",
-                 active
-                   ? "text-primary font-medium"
-                   : "text-foreground/70 hover:text-primary font-normal",
-               )}
-             >
-               {link.title}
-               <DottedUnderline
-                 className={cn(
-                   "mask-x-from-90% transition-opacity duration-300",
-                   active
-                     ? "opacity-100"
-                     : "opacity-0 group-hover:opacity-100",
-                 )}
-               />
-             </Link>
-           );
-        })}
-      </div>
-    </nav>
+    </header>
   );
 };

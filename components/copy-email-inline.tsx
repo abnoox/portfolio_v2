@@ -12,7 +12,7 @@ type CopyEmailInlineProps = {
 
 export function CopyEmailInline({
   children,
-  email = "1xcoder@proton.me",
+  email = "abnox@proton.me",
 }: CopyEmailInlineProps) {
   const [copied, setCopied] = useState(false);
   const [mounted, setMounted] = useState(false);

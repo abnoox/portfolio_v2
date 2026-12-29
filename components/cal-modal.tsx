@@ -16,7 +16,7 @@ type CalModalProps = {
 export const CalModal = ({
   isOpen,
   onClose,
-  calLink = "1xcoder-xacncf/1-hour-meeting",
+  calLink = "abnox/1-hour-meeting",
   namespace = "1-hour-meeting",
 }: CalModalProps) => {
   const [mounted, setMounted] = React.useState(false);

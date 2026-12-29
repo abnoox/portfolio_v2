@@ -56,7 +56,7 @@ export const WorkWithMe = () => {
       title: "Consultation",
       description: "Get on a call or email me to discuss your projects.",
       type: "copyEmail",
-      email: "1xcoder@proton.me",
+      email: "abnox@proton.me",
       boxClassName:
         "bg-linear-to-b from-blue-400 to-blue-600 ring-offset-blue-500",
       skeleton: (
@@ -77,7 +77,7 @@ export const WorkWithMe = () => {
       title: "Connect on LinkedIn",
       description: "Professional updates, networking, and direct messages.",
       type: "link",
-      href: "https://linkedin.com/in/1xcoder",
+      href: "https://www.linkedin.com/in/abnox/",
       boxClassName:
         "bg-linear-to-b from-sky-400 to-blue-600 ring-offset-sky-500",
       skeleton: (
@@ -88,7 +88,7 @@ export const WorkWithMe = () => {
       title: "Check my GitHub",
       description: "Explore my open-source codebases and tech projects.",
       type: "link",
-      href: "https://github.com/1xcoder-1",
+      href: "https://github.com/abnoox",
       boxClassName:
         "bg-linear-to-b from-emerald-400 to-teal-600 ring-offset-emerald-500",
       skeleton: (
