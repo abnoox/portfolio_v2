@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Signature } from "./signature";
 
 export const Preloader = () => {
   const [isSlidingUp, setIsSlidingUp] = useState(false);
@@ -34,18 +33,21 @@ export const Preloader = () => {
           animate={{ y: isSlidingUp ? "-100%" : "0%" }}
           exit={{ y: "-100%" }}
           transition={{
-            duration: 0.8,
+            duration: 0.65,
             ease: [0.83, 0, 0.17, 1],
           }}
-          className={`fixed inset-0 z-[99999] flex items-center justify-center p-6 bg-theme-bg text-foreground select-none shadow-2xl border-b border-foreground/10 ${
+          className={`font-notes fixed inset-0 z-[99999] flex flex-col items-center justify-center gap-3 p-6 bg-theme-bg text-foreground select-none will-change-transform transform-gpu border-b border-foreground/10 ${
             isSlidingUp ? "pointer-events-none" : ""
           }`}
         >
-          <Signature
-            className="h-16 md:h-24 w-auto max-w-[85vw] text-foreground"
-            duration={1.2}
-            delay={0.1}
-          />
+          <motion.span
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="font-notes text-4xl md:text-5xl text-foreground tracking-wide"
+          >
+            Abdullah
+          </motion.span>
         </motion.div>
       )}
     </AnimatePresence>

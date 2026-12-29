@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import Container from "@/components/container";
 import { Header } from "@/components/header";
-import { Work } from "@/components/work";
-import { DottedSeparator } from "@/components/separator";
-import { Companies } from "@/components/companies";
+import { HeroBanner } from "@/components/hero-banner";
+import { ProfileSection } from "@/components/profile-section";
+import { ThingsIDo } from "@/components/things-i-do";
+import { Stack } from "@/components/stack";
 import { getAllFilesFrontMatter } from "@/lib/mdx";
 import { BlogList } from "@/components/blog/blog-list";
-import { WorkWithMe } from "@/components/work-with-me";
 import { Quote } from "@/components/quote";
+import { GitHubActivity } from "@/components/github-activity";
 
 type HomeBlogPost = {
   slug: string;
@@ -18,8 +18,8 @@ type HomeBlogPost = {
 };
 
 export const metadata: Metadata = {
-  title: "Abdullah (1xcoder) - Developer, Builder & Tech Explorer",
-  description: "Abdullah, a developer, builder, and tech explorer passionate about creating modern digital experiences.",
+  title: "Abdullah (Abnox) - Design Engineer & Tech Explorer",
+  description: "Abdullah Ramzan (Abnox) is a Design Engineer and Tech Explorer from Islamabad, Pakistan. He builds clean, fast websites and mobile apps with Next.js, React, TypeScript, Tailwind CSS, and Python.",
   alternates: {
     canonical: "/",
   },
@@ -32,19 +32,32 @@ export default async function Home() {
       new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );
   return (
-    <Container>
+    <div className="home-grid-column">
+      <section className="grid-section">
+        <div className="dots-inner">
+          <div className="dots-surface">
+            <HeroBanner />
+          </div>
+        </div>
+      </section>
+
+      <ProfileSection />
+
+      <div className="grid-section hatch-strip" aria-hidden="true" />
+
       <Header />
-      <DottedSeparator className="my-10" />
-      <Work />
-      <DottedSeparator className="my-10" />
-      <Companies />
-      <DottedSeparator className="my-10" />
-      <WorkWithMe />
-      <DottedSeparator className="my-10" />
-      <BlogList posts={posts} />
-      <DottedSeparator className="my-10" />
-      <Quote />
-      <DottedSeparator className="my-10" />
-    </Container>
+
+      <div className="grid-section hatch-strip" aria-hidden="true" />
+
+      <section className="grid-section">
+        <div className="flex flex-col px-4 sm:px-6">
+          <ThingsIDo />
+          <Stack />
+          <BlogList posts={posts} />
+          <Quote />
+          <GitHubActivity />
+        </div>
+      </section>
+    </div>
   );
 }
