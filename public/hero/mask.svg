@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" preserveAspectRatio="none">
+  <defs>
+    <filter id="torn" x="-5%" y="-15%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="3.2" />
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="1368" height="528" rx="10" fill="white" filter="url(#torn)" />
+</svg>
