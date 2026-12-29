@@ -8,8 +8,8 @@ import {
 } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "motion/react";
 import { STAGGER_CONTAINER, FADE_UP_VARIANT } from "@/lib/motion-config";
-import { DottedSeparator } from "@/components/separator";
-import Container from "@/components/container";
+import { StickerWord } from "@/components/sticker-word";
+import { HandNote } from "@/components/hand-note";
 import { cn } from "@/lib/utils";
 
 export type ProjectCategory =
@@ -34,108 +34,82 @@ export type ProjectItem = {
 
 const PROJECTS: ProjectItem[] = [
   {
-    id: "reporack",
-    title: "Repo Rack",
+    id: "nook-toast",
+    title: "Nook Toast",
     category: "Web Dev",
-    domain: "repo-rack.vercel.app",
-    year: "2025",
-    status: "Live Project",
-    description:
-      "Modern GitHub star history visualizer and comparison engine with 15+ curated themes, smart sampling algorithms, high resolution PNG export, and side by side growth analytics.",
-    tags: ["Next.js 16", "Tailwind CSS v4", "Recharts", "TypeScript", "Edge Runtime"],
-    href: "https://repo-rack.vercel.app/",
-    githubHref: "https://github.com/1xcoder-1/repo_rack",
-  },
-  {
-    id: "formy-ai",
-    title: "Formy.ai",
-    category: "AI Tools",
-    domain: "formmy-ai.vercel.app",
-    year: "2025",
-    status: "Live Project",
-    description:
-      "Intelligent AI powered form building platform that generates complex dynamic forms in seconds with drag and drop canvas, custom branding, live analytics, and Kinde Auth.",
-    tags: ["Next.js 14", "TypeScript", "Prisma", "Neon DB", "Kinde Auth", "dnd-kit"],
-    href: "https://formmy-ai.vercel.app/",
-    githubHref: "https://github.com/1xcoder-1/formy_ai",
-  },
-  {
-    id: "taskflow",
-    title: "TaskFlow",
-    category: "Web Dev",
-    domain: "task-flow-99lm.vercel.app",
-    year: "2025",
-    status: "Live Project",
-    description:
-      "Full stack team management and real time collaboration workspace with Kanban, Timeline, and Calendar views, automated Inngest folder engines, and focus time tracking.",
-    tags: ["Next.js 15", "React 19", "PostgreSQL", "Prisma", "Liveblocks", "Clerk", "Inngest"],
-    href: "https://task-flow-99lm.vercel.app/",
-    githubHref: "https://github.com/1xcoder-1/task_flow",
-  },
-  {
-    id: "lume-notes",
-    title: "Lume Notes",
-    category: "Web Dev",
-    domain: "lume-notes-web.vercel.app",
-    year: "2025",
+    domain: "github.com",
+    year: "2026",
     status: "Open Source",
     description:
-      "Multi tenant collaborative notes app featuring real time multiplayer editing with Liveblocks & Yjs, interactive visual knowledge graph, and AI document assistant.",
-    tags: ["Next.js", "TypeScript", "Liveblocks", "Yjs", "Tailwind CSS", "NextAuth"],
-    href: "https://lume-notes-web.vercel.app/",
-    githubHref: "https://github.com/1xcoder-1/lume_notes",
+      "Minimal, tactile toast notification component built for React applications.",
+    tags: ["React", "TypeScript", "UI"],
+    href: "https://github.com/abnoox/nook-toast",
+    githubHref: "https://github.com/abnoox/nook-toast",
   },
   {
-    id: "snippet-master",
-    title: "Snippet Master",
+    id: "on-page",
+    title: "onpage",
     category: "Web Dev",
-    domain: "snippet-master-ashy.vercel.app",
-    year: "2025",
+    domain: "react-onpage.vercel.app",
+    year: "2026",
     status: "Live Project",
     description:
-      "Minimalist, high performance code snippet manager with syntax highlighting for 20+ languages, instant Cmd+K command palette, and public link sharing.",
-    tags: ["Next.js 15", "Drizzle ORM", "Neon Postgres", "Tailwind CSS", "NextAuth"],
-    href: "https://snippet-master-ashy.vercel.app/",
-    githubHref: "https://github.com/1xcoder-1/snippet_master",
+      "An easy way to edit MDX directly on your page with a remark plugin.",
+    tags: ["React", "MDX", "TypeScript"],
+    href: "https://react-onpage.vercel.app",
+    githubHref: "https://github.com/abnoox/on_page",
   },
   {
-    id: "student-stream",
-    title: "Student Stream",
+    id: "resound",
+    title: "resound",
     category: "Web Dev",
-    domain: "student-stream-flsu.vercel.app",
-    year: "2025",
+    domain: "resound.ana.sh",
+    year: "2026",
+    status: "Open Source",
+    description:
+      "Layered interaction sounds for the web, synthesized live with Web Audio and zero runtime dependencies.",
+    tags: ["Web Audio", "TypeScript", "Sound"],
+    href: "https://github.com/abnoox/resound",
+    githubHref: "https://github.com/abnoox/resound",
+  },
+  {
+    id: "flint",
+    title: "flint",
+    category: "Web Dev",
+    domain: "react-flint.vercel.app",
+    year: "2026",
     status: "Live Project",
     description:
-      "Expense tracking and budgeting application built for students with Google Gemini AI coaching, automated category auto fill, email reminders, and PDF export.",
-    tags: ["Next.js 14", "Supabase", "Google Gemini AI", "Recharts", "Nodemailer"],
-    href: "https://student-stream-flsu.vercel.app/",
-    githubHref: "https://github.com/1xcoder-1/student_stream",
+      "Zero dependency effects for React.",
+    tags: ["React", "TypeScript", "Effects"],
+    href: "https://react-flint.vercel.app",
+    githubHref: "https://github.com/abnoox/flint",
   },
   {
-    id: "grainy",
-    title: "Grainy",
-    category: "Web Dev",
-    domain: "grainyf.vercel.app",
-    year: "2024",
-    status: "Live Project",
-    description:
-      "Interactive visual tool that transforms logos and images into dynamic moving particle dots with mouse interaction physics, custom tweak controls, and code export.",
-    tags: ["React", "HTML5 Canvas", "Tailwind CSS", "TypeScript", "Physics Engine"],
-    href: "https://grainyf.vercel.app/",
-    githubHref: "https://github.com/1xcoder-1/grainy",
-  },
-  {
-    id: "spylt",
-    title: "SPYLT Drink Experience",
+    id: "swash",
+    title: "swash",
     category: "UI/UX Design",
-    domain: "spylt-8r9j.vercel.app",
-    year: "2024",
+    domain: "github.com",
+    year: "2026",
+    status: "Open Source",
+    description:
+      "Forty-eight text effects for React.",
+    tags: ["React", "TypeScript", "Typography"],
+    href: "https://github.com/abnoox/swash",
+    githubHref: "https://github.com/abnoox/swash",
+  },
+  {
+    id: "meero",
+    title: "meero",
+    category: "AI Tools",
+    domain: "meerroo.vercel.app",
+    year: "2026",
     status: "Live Project",
     description:
-      "High impact interactive beverage brand showcase and animated product landing experience with fluid motion, 3D flavor cards, and micro interactions.",
-    tags: ["React", "Vite", "Tailwind CSS", "GSAP", "Micro-Interactions"],
-    href: "https://spylt-8r9j.vercel.app/",
-    githubHref: "https://github.com/1xcoder-1",
+      "An AI-powered CLI that turns plain English into shell commands, guards dangerous ones, and fixes itself.",
+    tags: ["AI", "CLI", "TypeScript"],
+    href: "https://meerroo.vercel.app",
+    githubHref: "https://github.com/abnoox/meero",
   },
 ];
 
@@ -156,45 +130,60 @@ export const ProjectsView = () => {
   }, [query]);
 
   return (
-    <>
-      <Container className="min-h-screen">
-        {/* Header Section */}
-        <motion.div
-          variants={STAGGER_CONTAINER}
-          initial="hidden"
-          animate="show"
-          className="flex flex-col gap-7 pt-8 md:pt-10"
-        >
-          <motion.span
-            variants={FADE_UP_VARIANT}
-            className="text-foreground/45 font-mono text-[12px] font-medium tracking-[0.2em] uppercase"
-          >
-            WORKS &amp; PROJECTS
-          </motion.span>
-          <motion.p
-            variants={FADE_UP_VARIANT}
-            className="text-foreground text-base leading-relaxed"
-          >
-            A curated collection of digital products, interactive tools, and creative experiments I have built over the years.
-          </motion.p>
-          <motion.p
-            variants={FADE_UP_VARIANT}
-            className="text-foreground/80 text-base leading-relaxed"
-          >
-            Focused on intuitive interfaces, smooth performance, and turning thoughtful ideas into practical solutions that deliver real value.
-          </motion.p>
-        </motion.div>
+    <div className="home-grid-column">
+      <div className="grid-section hatch-strip" aria-hidden="true" />
 
-        <DottedSeparator className="my-8" />
+      {/* Header Section */}
+      <section className="grid-section">
+        <aside className="note-aside note-aside-left">
+          <HandNote text="things I've built" rotate={-4} />
+        </aside>
+        <header className="about-header">
+          <h1 className="font-pixel text-3xl leading-none font-semibold">
+            Projects
+          </h1>
+        </header>
+        <div className="about-body">
+          <motion.ul
+            className="about-list"
+            variants={STAGGER_CONTAINER}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <motion.li variants={FADE_UP_VARIANT}>
+              A curated collection of digital{" "}
+              <StickerWord kind="box" delay={1}>
+                products
+              </StickerWord>
+              , interactive{" "}
+              <StickerWord kind="wrench" delay={2}>
+                tools
+              </StickerWord>
+              , and creative experiments I have built over the years.
+            </motion.li>
+            <motion.li variants={FADE_UP_VARIANT}>
+              Focused on intuitive{" "}
+              <StickerWord kind="layers" delay={3}>
+                interfaces
+              </StickerWord>
+              , smooth performance, and turning thoughtful ideas into practical solutions.
+            </motion.li>
+          </motion.ul>
+        </div>
+      </section>
 
-        <div className="flex flex-col gap-6">
-          {/* Search Bar (100% Identical to Blog Page Search Bar) */}
-          <motion.div variants={FADE_UP_VARIANT} className="relative">
+      <div className="grid-section hatch-strip" aria-hidden="true" />
+
+      <section className="grid-section">
+        <div className="flex flex-col gap-6 px-4 py-8 sm:px-6">
+          {/* Search Bar */}
+          <div className="relative w-full">
             <label htmlFor="project-search" className="sr-only">
               Search projects by title or technology
             </label>
             <IconSearch
-              className="text-foreground/40 pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
+              className="text-foreground/65 pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2"
               aria-hidden
             />
             <input
@@ -202,134 +191,87 @@ export const ProjectsView = () => {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter by title…"
+              placeholder="Search projects..."
               className={cn(
-                "w-full rounded-md border border-neutral-200 bg-white py-2.5 pr-3 pl-10 text-sm text-neutral-800 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100",
-                "placeholder:text-foreground/40",
-                "focus:border-primary focus:ring-primary focus:ring-1 focus:outline-none",
+                "w-full rounded-[14px] border border-[var(--edge-strong)] bg-[color-mix(in_oklab,var(--foreground)_4%,transparent)] py-2.5 pr-3.5 pl-10 text-[15px] text-foreground shadow-[0_2px_0_var(--edge)] transition-all",
+                "placeholder:text-foreground/55",
+                "focus:outline-none focus:border-foreground/40 focus:bg-[color-mix(in_oklab,var(--foreground)_6%,transparent)] focus:shadow-[0_3px_0_var(--edge-strong)]",
               )}
               autoComplete="off"
             />
-          </motion.div>
+          </div>
 
-          {/* Projects Items with Dotted Separator Lines */}
+          {/* Projects Items */}
           <motion.div
             variants={STAGGER_CONTAINER}
             initial="hidden"
             animate="show"
-            className="flex flex-col pt-2"
+            className="flex flex-col gap-3.5 pt-2"
           >
             {filteredProjects.length === 0 ? (
-              <p className="text-foreground/70 text-sm">
+              <p className="text-foreground/70 py-8 text-sm">
                 No projects match that filter.
               </p>
             ) : (
               <AnimatePresence mode="popLayout">
-                {filteredProjects.map((project, index) => (
-                  <React.Fragment key={project.id}>
-                    {index > 0 && <DottedSeparator className="my-6" />}
-                    <motion.div
-                      variants={FADE_UP_VARIANT}
-                      layout
-                      whileHover={{ x: 2 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      className="group flex flex-col gap-2.5 py-2 transition-colors"
+                {filteredProjects.map((project) => (
+                  <motion.div
+                    key={project.id}
+                    variants={FADE_UP_VARIANT}
+                    layout
+                    whileHover={{ x: 2 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  >
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-3.5 rounded-[14px] border-[1.5px] border-[#18181b] bg-[#edebe5] bg-[url('/receipts/pocket.webp')] bg-[length:100%_100%] bg-center bg-no-repeat px-4 py-3 shadow-[0_0_0_2.5px_#ffffff,0_2.5px_0_2.5px_rgba(24,24,27,0.16),0_3px_6px_rgba(24,24,27,0.1)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_0_2.5px_#ffffff,0_3px_0_2.5px_rgba(24,24,27,0.16),0_5px_10px_rgba(24,24,27,0.16)]"
                     >
-                      {/* Top Bar: Favicon + Title + Slash + Category + Status + Year */}
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="flex items-center gap-2.5 min-w-0 flex-wrap">
-                          {/* Favicon / Icon Box matching Inspiration style */}
-                          <div className="relative flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-md border border-black/10 bg-neutral-100 shadow-2xs dark:border-white/10 dark:bg-neutral-800">
-                            <img
-                              src={`https://www.google.com/s2/favicons?domain=${project.domain}&sz=64`}
-                              alt={project.title}
-                              className="size-4 object-contain"
-                              onError={(e) => {
-                                const target = e.currentTarget;
-                                target.style.display = "none";
-                                const parent = target.parentElement;
-                                if (parent && !parent.querySelector(".fallback-text")) {
-                                  const span = document.createElement("span");
-                                  span.className = "fallback-text text-[10px] font-bold text-foreground/70 uppercase";
-                                  span.innerText = project.title.slice(0, 2);
-                                  parent.appendChild(span);
-                                }
-                              }}
-                            />
-                          </div>
-
-                          <a
-                            href={project.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1 font-semibold text-foreground group-hover:text-primary transition-colors text-sm md:text-[15px] cursor-pointer"
-                          >
-                            <span>{project.title}</span>
-                            <IconArrowUpRight className="size-4 text-foreground/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
-                          </a>
-
-                          <span className="text-foreground/30 font-light select-none">/</span>
-
-                          <span className="font-mono text-xs text-foreground/50">
-                            {project.category}
-                          </span>
-
-                          {project.status && (
-                            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-foreground/60">
-                              <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                              {project.status}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="shrink-0 flex items-center gap-3">
-                          <span className="font-mono text-xs text-foreground/45">
-                            {project.year}
-                          </span>
-                        </div>
+                      {/* Favicon / Icon Box */}
+                      <div className="relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-black/15 bg-neutral-100 shadow-[0_1px_0_rgba(24,24,27,0.12)]">
+                        <img
+                          src={`https://www.google.com/s2/favicons?domain=${project.domain}&sz=64`}
+                          alt={project.title}
+                          className="size-4 object-contain"
+                          onError={(e) => {
+                            const target = e.currentTarget;
+                            target.style.display = "none";
+                            const parent = target.parentElement;
+                            if (parent && !parent.querySelector(".fallback-text")) {
+                              const span = document.createElement("span");
+                              span.className = "fallback-text text-[10px] font-bold text-foreground uppercase";
+                              span.innerText = project.title.slice(0, 2);
+                              parent.appendChild(span);
+                            }
+                          }}
+                        />
                       </div>
 
-                      {/* Description */}
-                      <p className="text-foreground/75 text-xs md:text-sm leading-relaxed max-w-2xl pl-8.5">
-                        {project.description}
-                      </p>
-
-                      {/* Bottom Meta: Tags + Source + Domain Link */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 pl-8.5">
-                        <div className="flex flex-wrap gap-1.5">
-                          {project.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="font-mono text-[11px] text-foreground/50 transition-colors group-hover:text-foreground/80"
-                            >
-                              #{tag}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="flex items-center">
-                          <a
-                            href={project.githubHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-mono text-xs text-foreground/50 hover:text-foreground transition-colors cursor-pointer"
-                          >
-                            <IconBrandGithub className="size-3.5" />
-                            <span>github</span>
-                          </a>
-                        </div>
+                      {/* Title / Description */}
+                      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="font-pixel text-[17px] font-bold leading-snug text-[#18181b]">
+                          {project.title}
+                        </span>
+                        <span className="truncate text-[14px] font-normal leading-relaxed text-[#52525b]">
+                          {project.description}
+                        </span>
                       </div>
-                    </motion.div>
-                  </React.Fragment>
+
+                      {/* Right: Link Button */}
+                      <div className="shrink-0 pl-2">
+                        <span className="inline-flex size-8 items-center justify-center rounded-lg border border-black/15 bg-neutral-100 text-[#52525b] shadow-[0_1px_0_rgba(24,24,27,0.12)] transition-all group-hover:border-black/30 group-hover:text-[#18181b]">
+                          <IconArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                      </div>
+                    </a>
+                  </motion.div>
                 ))}
               </AnimatePresence>
             )}
           </motion.div>
         </div>
-      </Container>
-      <Container>
-        <DottedSeparator className="my-8" />
-      </Container>
-    </>
+      </section>
+    </div>
   );
 };

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Container from "@/components/container";
-import { DottedSeparator } from "@/components/separator";
+import { InspirationIntro } from "@/components/inspiration-intro";
 import { InspirationList, type InspirationItem } from "@/components/inspiration-list";
 
 export const metadata: Metadata = {
-  title: "Inspiration - 1xcoder",
+  title: "Inspiration - Abnox",
   description:
     "Curated collection of UI inspiration websites, design engineering tools, and creative digital craft.",
   alternates: {
@@ -57,6 +56,20 @@ export default async function InspirationPage() {
       category: "Websites",
     },
     {
+      title: "Vibrant",
+      description: "Curated gallery of vibrant, expressive web design",
+      href: "https://vibrant.design",
+      domain: "vibrant.design",
+      category: "Websites",
+    },
+    {
+      title: "Bento Grids",
+      description: "Curated collection of bento-style layout inspiration",
+      href: "https://bentogrids.com",
+      domain: "bentogrids.com",
+      category: "Websites",
+    },
+    {
       title: "Design Engineer Tools",
       description: "Handy utilities and resources for design engineers",
       href: "https://designengineer.tools",
@@ -92,32 +105,32 @@ export default async function InspirationPage() {
       category: "Tools",
     },
     {
-      title: "Scene AI",
-      description: "Creative 3D scenes and generative visual art",
-      href: "https://sceneai.art",
-      domain: "sceneai.art",
-      category: "Products",
+      title: "Aceternity UI",
+      description: "Animated React and Tailwind CSS UI components",
+      href: "https://ui.aceternity.com",
+      domain: "ui.aceternity.com",
+      category: "Tools",
     },
     {
-      title: "Quiver AI",
-      description: "Creative AI workflows and design utilities",
-      href: "https://quiver.ai",
-      domain: "quiver.ai",
-      category: "Products",
+      title: "Wensity UI",
+      description: "Modern UI component library for design engineers",
+      href: "https://ui.wensity.com",
+      domain: "ui.wensity.com",
+      category: "Tools",
     },
     {
-      title: "Arlan's Vault",
-      description: "Vault of creative bookmarks and inspiration",
-      href: "https://www.arlan.me/vault",
-      domain: "arlan.me",
-      category: "Websites",
+      title: "Magic UI",
+      description: "Animated components and effects for landing pages",
+      href: "https://magicui.design",
+      domain: "magicui.design",
+      category: "Tools",
     },
     {
-      title: "Curated Supply",
-      description: "All the things I wish to own someday",
-      href: "https://curated.supply",
-      domain: "curated.supply",
-      category: "Websites",
+      title: "Motion Primitives",
+      description: "UI kit to make beautiful, animated interfaces",
+      href: "https://motion-primitives.com",
+      domain: "motion-primitives.com",
+      category: "Tools",
     },
     {
       title: "Mobbin",
@@ -162,20 +175,6 @@ export default async function InspirationPage() {
       category: "People",
     },
     {
-      title: "Gavin Nelson",
-      description: "Designer at Linear with exceptional craft",
-      href: "https://nelson.co",
-      domain: "nelson.co",
-      category: "People",
-    },
-    {
-      title: "Hardik Pandya",
-      description: "Brilliant design leader and writer",
-      href: "https://hvpandya.com",
-      domain: "hvpandya.com",
-      category: "People",
-    },
-    {
       title: "Hugeicons",
       description: "Using these icons in all of my projects",
       href: "https://hugeicons.com",
@@ -192,25 +191,18 @@ export default async function InspirationPage() {
   ];
 
   return (
-    <>
-      <Container className="min-h-screen">
-        <div className="flex flex-col gap-7 pt-8 md:pt-10">
-          <span className="text-foreground/45 font-mono text-[12px] font-medium tracking-[0.2em] uppercase">
-            INSPIRATION
-          </span>
-          <p className="text-foreground text-base leading-relaxed">
-            A curated archive of standout websites, digital craft, and exceptional design engineering.
-          </p>
-          <p className="text-foreground/80 text-base leading-relaxed">
-            Things I discover across the internet that catch my attention for their typography, smooth interactions, or creative direction.
-          </p>
+    <div className="home-grid-column">
+      <div className="grid-section hatch-strip" aria-hidden="true" />
+
+      <InspirationIntro />
+
+      <div className="grid-section hatch-strip" aria-hidden="true" />
+
+      <section className="grid-section">
+        <div className="px-4 py-8 sm:px-6">
+          <InspirationList items={items} />
         </div>
-        <DottedSeparator className="my-8" />
-        <InspirationList items={items} />
-      </Container>
-      <Container>
-        <DottedSeparator className="my-8" />
-      </Container>
-    </>
+      </section>
+    </div>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProjectsView } from "@/components/projects/projects-view";
 
 export const metadata: Metadata = {
-  title: "Projects & Works - Abdullah (1xcoder)",
+  title: "Projects & Works - Abdullah (Abnox)",
   description:
     "Selected freelance and personal projects across Web Development, Mobile Apps, UI/UX Design, and Graphic Design.",
   alternates: {
