@@ -1,11 +1,11 @@
 {
-  "name": "1xcoder-portfolio",
+  "name": "abnox-portfolio",
   "description": "My personal blog and website",
   "version": "1.0.0",
   "author": {
-    "name": "1xcoder",
-    "email": "1xcoder@proton.me",
-    "url": "https://1xcoder.vercel.app"
+    "name": "Abnox",
+    "email": "abnox@proton.me",
+    "url": "https://abnoox.vercel.app"
   },
   "scripts": {
     "dev": "next dev --turbopack",
@@ -17,7 +17,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/1xcoder-1/portfolio.git"
+    "url": "git+https://github.com/abnoox/portfolio.git"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",

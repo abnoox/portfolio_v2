@@ -5,29 +5,33 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Schibsted_Grotesk, Geist } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
+import { GeistPixelGrid } from "geist/font/pixel";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { Settings } from "@/components/settings";
 import { Preloader } from "@/components/preloader";
+import { HolidayExperience } from "@/components/holiday-experience";
 const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 const analyticsScriptUrl = process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT_URL;
 const analyticsDomain = process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN;
 
-const siteUrl = "https://1xcoder.vercel.app";
+const siteUrl = "https://abnoox.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Abdullah (1xcoder) | Full Stack Developer",
-    template: "%s | Abdullah (1xcoder)",
+    default: "Abdullah (Abnox) | Design Engineer & Tech Explorer",
+    template: "%s | Abdullah (Abnox)",
   },
   description:
-    "Personal portfolio of Abdullah (1xcoder), building web and mobile apps with Next.js, React, Node.js, Python, FastAPI, and n8n workflow tools.",
+    "Abdullah Ramzan (Abnox) is a Design Engineer and Tech Explorer from Islamabad, Pakistan. He builds clean, fast websites and mobile apps with Next.js, React, TypeScript, Tailwind CSS, and Python.",
   keywords: [
     "Abdullah",
-    "1xcoder",
-    "Full Stack Developer",
+    "Abdullah Ramzan",
+    "Abnox",
+    "Islamabad",
+    "Design Engineer",
+    "Tech Explorer",
     "Next.js",
     "React",
     "TypeScript",
@@ -65,36 +69,33 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: [
-      { url: "/logo.png", type: "image/png" },
-      { url: "/favicon.ico" },
-    ],
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: [{ url: "/logo.jpg", type: "image/jpeg" }],
+    shortcut: "/logo.jpg",
+    apple: "/logo.jpg",
   },
   openGraph: {
-    title: "Abdullah (1xcoder) | Full Stack Developer",
+    title: "Abdullah (Abnox) | Design Engineer & Tech Explorer",
     description:
-      "Personal portfolio of Abdullah (1xcoder), building web and mobile apps with Next.js, React, Node.js, Python, FastAPI, and n8n workflow tools.",
+      "Abdullah Ramzan (Abnox) is a Design Engineer and Tech Explorer from Islamabad, Pakistan. He builds clean, fast websites and mobile apps with Next.js, React, TypeScript, Tailwind CSS, and Python.",
     url: siteUrl,
     siteName: "Abdullah Portfolio",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/logo.png",
+        url: "/logo.jpg",
         width: 512,
         height: 512,
-        alt: "Abdullah 1xcoder Logo",
+        alt: "Abdullah Abnox Logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abdullah (1xcoder) | Full Stack Developer",
+    title: "Abdullah (Abnox) | Design Engineer & Tech Explorer",
     description:
-      "Personal portfolio of Abdullah (1xcoder), building web and mobile apps with Next.js, React, Node.js, Python, FastAPI, and n8n workflow tools.",
-    images: ["/logo.png"],
+      "Abdullah Ramzan (Abnox) is a Design Engineer and Tech Explorer from Islamabad, Pakistan. He builds clean, fast websites and mobile apps with Next.js, React, TypeScript, Tailwind CSS, and Python.",
+    images: ["/logo.jpg"],
   },
 };
 
@@ -116,18 +117,21 @@ export default function RootLayout({ children }) {
         inter.variable,
         schibstedGrotesk.variable,
         GeistSans.variable,
+        GeistPixelGrid.variable,
         "font-sans antialiased",
       )}
       suppressHydrationWarning
     >
       <body className={cn("font-display bg-theme-bg")}>
         <Preloader />
-        <Settings />
+        <HolidayExperience />
         <Navbar />
-        <main>
+        <main className="relative z-[3]">
           <Providers>{children}</Providers>
         </main>
-        <Footer />
+        <div className="relative z-[3]">
+          <Footer />
+        </div>
         {umamiWebsiteId && analyticsScriptUrl ? (
           <Script
             src={analyticsScriptUrl}

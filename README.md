@@ -1,4 +1,4 @@
-# 1xcoder.dev
+# Abnox.dev
 
 My personal website and portfolio. Built with Next.js, Tailwind CSS v4, and MDX.
 
@@ -12,7 +12,7 @@ My personal website and portfolio. Built with Next.js, Tailwind CSS v4, and MDX.
 ## Getting Started
 
 ```bash
-git clone https://github.com/1xcoder-1/portfolio.git
+git clone https://github.com/abnoox/portfolio.git
 cd portfolio
 npm install
 npm run dev

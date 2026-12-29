@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllFilesFrontMatter } from "@/lib/mdx";
 
-const SITE_URL = "https://1xcoder.vercel.app";
+const SITE_URL = "https://abnoox.vercel.app";
 
 type BlogFrontMatter = {
   slug: string;
