@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getFiles, getFileBySlug } from "@/lib/mdx";
 import BlogPostClient from "./BlogPostClient";
 
-const siteUrl = "https://1xcoder.vercel.app";
+const siteUrl = "https://abnoox.vercel.app";
 
 type PostFrontMatter = {
   title: string;

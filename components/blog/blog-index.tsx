@@ -1,12 +1,18 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { IconSearch } from "@tabler/icons-react";
-import { BlogPostLink } from "./blog-post-link";
-import { DottedSeparator } from "@/components/separator";
+import Link from "next/link";
+import {
+  IconSearch,
+  IconVectorBezier,
+  IconLayoutGrid,
+  IconWaveSine,
+} from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
 import { STAGGER_CONTAINER, FADE_UP_VARIANT } from "@/lib/motion-config";
+
+const CARD_ICONS = [IconVectorBezier, IconLayoutGrid, IconWaveSine];
 
 export type BlogIndexPost = {
   slug: string;
@@ -55,12 +61,12 @@ export function BlogIndex({ posts }: BlogIndexProps) {
       className="flex flex-col gap-6"
     >
       {/* Search Bar */}
-      <motion.div variants={FADE_UP_VARIANT} className="relative">
+      <div className="relative w-full">
         <label htmlFor="blog-search" className="sr-only">
           Search posts by title
         </label>
         <IconSearch
-          className="text-foreground/40 pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
+          className="text-foreground/65 pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2"
           aria-hidden
         />
         <input
@@ -68,49 +74,66 @@ export function BlogIndex({ posts }: BlogIndexProps) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Filter by title…"
+          placeholder="Search articles..."
           className={cn(
-            "w-full rounded-md border border-neutral-200 bg-white py-2.5 pr-3 pl-10 text-sm text-neutral-800 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100",
-            "placeholder:text-foreground/40",
-            "focus:border-primary focus:ring-primary focus:ring-1 focus:outline-none",
+            "w-full rounded-[14px] border border-[var(--edge-strong)] bg-[color-mix(in_oklab,var(--foreground)_4%,transparent)] py-2.5 pr-3.5 pl-10 text-[15px] text-foreground shadow-[0_2px_0_var(--edge)] transition-all",
+            "placeholder:text-foreground/55",
+            "focus:outline-none focus:border-foreground/40 focus:bg-[color-mix(in_oklab,var(--foreground)_6%,transparent)] focus:shadow-[0_3px_0_var(--edge-strong)]",
           )}
           autoComplete="off"
         />
-      </motion.div>
+      </div>
 
       {/* Blog Articles List */}
       <motion.div
         variants={STAGGER_CONTAINER}
         initial="hidden"
         animate="show"
-        className="flex flex-col pt-2"
+        className="flex flex-col gap-4 pt-2"
       >
         {!filtered.length ? (
-          <p className="text-foreground/70 text-sm">
+          <p className="text-foreground/70 py-8 text-sm">
             No posts match that filter.
           </p>
         ) : (
           <AnimatePresence mode="popLayout">
-            {filtered.map((post, index) => (
-              <React.Fragment key={post.slug}>
-                {index > 0 && <DottedSeparator className="my-6" />}
+            {filtered.map((post, index) => {
+              const ArtIcon = CARD_ICONS[index % CARD_ICONS.length];
+              return (
                 <motion.div
+                  key={post.slug}
                   variants={FADE_UP_VARIANT}
                   layout
                   whileHover={{ x: 2 }}
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  className="writing-card-shell"
                 >
-                  <BlogPostLink
-                    title={post.title}
-                    slug={post.slug}
-                    publishedAt={post.publishedAt}
-                    summary={post.summary}
-                    image={post.image}
-                    readingTime={post.readingTime}
-                  />
+                  <Link href={`/blog/${post.slug}`} className="writing-card group">
+                    <span className="writing-card-num" aria-hidden="true">
+                      {String(index + 1)
+                        .padStart(2, "0")
+                        .split("")
+                        .map((digit, digitIndex) => (
+                          <span key={digitIndex}>{digit}</span>
+                        ))}
+                    </span>
+
+                    <span className="writing-card-art" aria-hidden="true">
+                      <span className="writing-card-icon">
+                        <ArtIcon />
+                      </span>
+                    </span>
+
+                    <span className="writing-card-body">
+                      <span className="writing-card-title">{post.title}</span>
+                      {post.summary ? (
+                        <span className="writing-card-summary">{post.summary}</span>
+                      ) : null}
+                    </span>
+                  </Link>
                 </motion.div>
-              </React.Fragment>
-            ))}
+              );
+            })}
           </AnimatePresence>
         )}
       </motion.div>

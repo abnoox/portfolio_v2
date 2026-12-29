@@ -1,0 +1,52 @@
+---
+title: "Grid Systems Are a Contract"
+publishedAt: "2026-12-10"
+summary: "A grid is not a decoration on top of a design. It is a promise about alignment that every element on the page agrees to keep."
+image: "/blog/grid-systems-are-a-contract-cover.jpg"
+---
+
+A grid is easy to mistake for a background pattern. It is actually a contract: every element agrees to align to the same underlying rhythm, and in return the page feels calm even when it is busy.
+
+On this site the contract is literal. The main column has vertical borders, full-width grid lines appear at each section boundary, and the little crosses mark where a horizontal line meets a vertical one. You can see the system; it is not hidden in a mockup.
+
+<Image src="/blog/grid-systems-are-a-contract-inline.jpg" alt="A monitor showing a UI layout with spacing and components" width={900} height={500} />
+
+## Start with the column, not the component
+
+Most teams design a button, a card, a hero, and then try to make them fit together. It usually works better in reverse. Decide the column width and vertical rhythm first, then let every component be a guest in that structure.
+
+```css
+.home-grid-column {
+  width: 100%;
+  max-width: 768px;
+  margin-inline: auto;
+}
+
+.grid-section {
+  position: relative;
+  border-left: 1px solid var(--edge);
+  border-right: 1px solid var(--edge);
+}
+```
+
+At 768px the column is narrow enough to read comfortably and wide enough for a three-column card or a decent code block. The outer lines give the eye a stable edge, even on wide monitors.
+
+## Full-width lines make the page feel architectural
+
+One of the smallest decisions with the biggest effect is letting a section's border continue past the content column. The eye reads it as a floor line rather than a box around a paragraph. It turns a web page into a plan drawing.
+
+That is why the `.grid-section` pseudo-elements stretch out to twice the viewport width. They are only a single pixel tall, but they connect the column to the rest of the screen.
+
+## Break the grid on purpose
+
+A grid only feels intentional when something occasionally breaks it. The hand-written notes in the margins are a good example: they sit outside the column, slightly tilted, attached to nothing but the rhythm of the header beside them.
+
+- Align with the column for the structure.
+- Break out to the margin for commentary.
+- Keep the number of intentional breaks small, so each one still reads as a decision.
+
+## Responsive is not "scale everything down"
+
+A grid should feel like the same system at every width. On a phone, the borders remain, the hatch strips remain, and the content simply reflows into a single column. The page still feels like the same drawing; it is just a smaller sheet of paper.
+
+Good grids make the next design decision easier. When someone opens the file and sees the contract already in place, they do not have to guess. They just have to build inside it.

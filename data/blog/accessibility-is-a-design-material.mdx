@@ -1,0 +1,37 @@
+---
+title: "Accessibility Is a Design Material"
+publishedAt: "2026-10-08"
+summary: "Accessibility is not a checklist you run at the end. It is a material — like spacing or type — that shapes the work from the start."
+image: "/blog/accessibility-is-a-design-material-cover.jpg"
+---
+
+Accessibility gets framed as a set of constraints imposed after the design is finished: add alt text, make sure contrast passes, wire up the keyboard. It works much better when it is treated as part of the design material itself.
+
+If focus styles are designed alongside the default state, they become a feature. If semantic structure is built with the layout, screen reader users get a site that makes sense.
+
+<Image src="/blog/accessibility-is-a-design-material-inline.jpg" alt="A group of people collaborating on laptops around a table" width={900} height={500} />
+
+## Contrast is hierarchy and legibility together
+
+Strong contrast is not about making everything black. It is about making sure the important things stay readable while the quiet things stay clearly quiet. A 12.7:1 heading next to a 4.6:1 caption creates hierarchy without decoration.
+
+```css
+.text-muted {
+  color: color-mix(in oklab, var(--foreground) 62%, transparent);
+}
+```
+
+## Focus should look intentional
+
+The default browser focus ring is sometimes ugly, which tempts teams to remove it. A designed focus state is a much better answer. Make it high-contrast, give it enough offset, and ensure it works on every background.
+
+- Never use `outline: none` without a replacement.
+- Keep motion optional with `prefers-reduced-motion`.
+- Use real buttons and links instead of clickable divs.
+- Label every input and every icon-only control.
+
+## Structure is part of the visual design
+
+A heading order that runs `h1 → h3 → h2` might look fine on screen and confuse a screen reader. A decorative SVG without `aria-hidden` becomes noise in the reading order. These details are hard to see in a screenshot but easy to test with a keyboard and a little markup care.
+
+Accessibility makes design stronger because it forces clarity. When a component has to explain itself without colour or motion, its purpose usually becomes more obvious for everyone.

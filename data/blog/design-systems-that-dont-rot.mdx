@@ -1,0 +1,33 @@
+---
+title: "Design Systems That Don't Rot"
+publishedAt: "2026-09-19"
+summary: "A design system is not a library of components. It is a set of living habits that keep the surface coherent as the team and product grow."
+image: "/blog/design-systems-that-dont-rot-cover.jpg"
+---
+
+Most design systems do not fail because the components are bad. They fail because the system stops being maintained. Someone adds a one-off button, the spacing scale grows a new value, the dark theme gets a slightly different blue, and two years later nobody remembers which pattern is canonical.
+
+A healthy system is less like a finished library and more like a garden with a maintenance routine.
+
+<Image src="/blog/design-systems-that-dont-rot-inline.jpg" alt="Color swatch samples fanned out on a table" width={900} height={500} />
+
+## Ownership beats documentation
+
+A beautifully written docs site will not keep a system alive if nobody is responsible for it. Name an owner for every core primitive. Make weekly or monthly "system hygiene" part of normal work rather than a future project.
+
+Documentation matters most at the point of use. A component page that shows the right way, the wrong way, and the accessibility notes is far more effective than a separate 40-page manifesto.
+
+## Version with intent
+
+Breaking changes should be loud. I prefer semantic versioning for shared packages and simple "added · changed · deprecated" notes for internal systems. Deprecations need a migration target, an owner, and a deadline.
+
+```css
+/* The old token still exists, but points to the new idea. */
+--color-text-muted: var(--text-secondary);
+```
+
+## Make the easy path the consistent path
+
+The system wins when reaching for it is easier than not reaching for it. Great primitives, sensible defaults, and examples that can be copied in seconds do more for consistency than any governance document.
+
+Finally, prune. A system that never loses a component becomes impossible to choose from. Every few months, remove unused patterns, merge near-duplicates, and write down why the survivors remain. That is how a system stays useful instead of turning into archaeology.

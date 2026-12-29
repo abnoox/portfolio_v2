@@ -1,0 +1,56 @@
+---
+title: "Design Engineering: The Bridge Between Taste and Code"
+publishedAt: "2026-12-20"
+summary: "Design engineering is the craft of carrying intent from the first sketch all the way into production. Here is how I think about the discipline."
+image: "/blog/design-engineering-taste-and-code-cover.jpg"
+---
+
+Design engineering sits between two worlds that often speak past each other. Designers think in intent, hierarchy, and feel. Engineers think in state, constraints, and performance. The design engineer's job is to make those two languages one language — to hold taste and implementation in the same head at the same time.
+
+That is not a new role so much as a forgotten one. The best work has always come from people who could feel a misaligned baseline as clearly as they could spot a slow render. What is new is how much of the product surface now depends on that overlap.
+
+<Image src="/blog/design-engineering-taste-and-code-inline.jpg" alt="A laptop showing code beside a plant on a developer desk" width={900} height={500} />
+
+## Taste is a technical skill
+
+Taste is usually spoken about as if it were a mystery. In practice it is a collection of small, learnable decisions: how much space a heading needs to feel calm, which easing curve makes a panel feel heavy, when a border should be a whisper instead of a shout.
+
+The moment you start asking "why does this feel right?", taste becomes something you can implement. A four-point spacing scale becomes a design token. A preferred easing curve becomes a single import. A type ramp becomes a set of constraints that prevents a hundred future arguments.
+
+## The handoff is a design decision
+
+Most handoff problems are not communication problems. They are design problems that were postponed. If a layout only works because of a pixel nudge in the Figma file, it was never really designed.
+
+Design engineers remove those ambiguities. We write the layout so it naturally collapses, the motion so it degrades under reduced-motion preferences, and the component API so that the next person cannot accidentally break the rhythm.
+
+```tsx
+type Spacing = "xs" | "sm" | "md" | "lg" | "xl";
+
+const space: Record<Spacing, string> = {
+  xs: "0.25rem",
+  sm: "0.5rem",
+  md: "1rem",
+  lg: "1.5rem",
+  xl: "2rem",
+};
+```
+
+That small act of naming turns a visual decision into a shared vocabulary. Once everyone agrees on what `md` means, entire classes of inconsistency disappear.
+
+## Constraints are creative material
+
+New designers often think constraints limit creativity. In code, constraints are what make good work possible. A strict grid does not make a layout boring; it makes the one intentional break feel loud.
+
+> The best interfaces are not the ones with the most options. They are the ones where the right next step is obvious.
+
+Every system I build starts from a small set of decisions: one grid, one spacing scale, one motion language, one colour system. Everything else is an arrangement of those primitives.
+
+## A small checklist
+
+- Does the layout survive being squeezed, zoomed, and read by a screen reader?
+- Does every interactive state have a visible response?
+- Is spacing coming from the scale rather than ad-hoc numbers?
+- Does motion have a sensible reduced-motion alternative?
+- Can another developer build a new screen without asking for a mockup?
+
+Design engineering is not about doing both jobs at once because nobody else will. It is about caring for the whole experience enough to stay with it from the first sketch to the last millisecond of motion.

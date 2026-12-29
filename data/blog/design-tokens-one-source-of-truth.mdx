@@ -1,0 +1,49 @@
+---
+title: "Design Tokens: One Source of Truth"
+publishedAt: "2026-11-12"
+summary: "Tokens are the smallest names that keep a product consistent. The art is deciding which values deserve a name."
+image: "/blog/design-tokens-one-source-of-truth-cover.jpg"
+---
+
+A design token is a decision given a name. Instead of saying "sixteen pixels", the system says `space.md`. Instead of repeating `#2f6fff`, it says `color.accent`. The point is not to remove values from code; it is to make the important ones changeable from one place.
+
+<Image src="/blog/design-tokens-one-source-of-truth-inline.jpg" alt="A flat-lay desk with interface prints, devices and design tools" width={900} height={500} />
+
+## Three layers, not one
+
+A token system usually works best in three levels.
+
+1. **Primitive tokens** hold raw values: blue-500, space-4, radius-md.
+2. **Semantic tokens** describe intent: color-accent, surface-raised, text-muted.
+3. **Component tokens** are local names: button-bg, card-gap.
+
+The middle layer is what makes themes possible. A dark theme does not need to redefine every blue. It only needs to change what `surface` and `text-muted` resolve to.
+
+```css
+:root {
+  --color-blue-500: #2f6fff;
+  --surface-page: #f8f6f1;
+  --surface-raised: #ffffff;
+  --text-primary: #18181b;
+  --text-muted: #52525b;
+}
+
+.dark {
+  --surface-page: #0d0d10;
+  --surface-raised: #17171b;
+  --text-primary: #f5f5f4;
+  --text-muted: #a1a1aa;
+}
+```
+
+## Name roles, not appearance
+
+`color-green` goes stale fast. `color-success` survives a rebrand. Name tokens by what they are for, not what they look like today. When a designer asks to "make the muted text slightly warmer", there should be exactly one token to touch.
+
+## Keep the scale small
+
+A giant token file is almost as bad as no token file. If there are twelve spacing values and all of them are allowed in components, the system stops guiding anyone. I prefer a tight scale — four, eight, twelve, sixteen, twenty-four, thirty-two — and an occasional exception with a comment explaining why it exists.
+
+## Tokens are a communication tool
+
+The biggest benefit of tokens is not technical. It is that designers and engineers can share a vocabulary in a review. "That heading should use text-muted and space-sm" is a concrete, checkable sentence. The moment the words line up, the implementation gets shorter and the result gets more consistent.

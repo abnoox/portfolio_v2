@@ -1,0 +1,42 @@
+---
+title: "Micro-interactions: The Details Users Feel"
+publishedAt: "2026-10-25"
+summary: "The tiny moments between a click and a result are where a product starts to feel considered — or careless."
+image: "/blog/micro-interactions-users-feel-cover.jpg"
+---
+
+Think about the last interface that felt really good. You probably cannot name one large feature that made it feel that way. It was the button that pressed in just enough, the input that showed focus without shouting, the list item that lifted as your pointer crossed it.
+
+Micro-interactions are the smallest units of product feel. They rarely draw attention to themselves, but their absence makes a page feel dead.
+
+<Image src="/blog/micro-interactions-users-feel-inline.jpg" alt="A finger tapping a tablet screen next to a laptop" width={900} height={500} />
+
+## Four states, every time
+
+Every interactive element has at least four states: default, hover or focus, active, and after-action. Most products design only the default and maybe the hover. The other two are where trust is built.
+
+- **Hover** says the element is ready.
+- **Press** says the input was received.
+- **Release** says the action happened.
+
+If pressing a button gives no visual response until a network request finishes, the interface feels broken even when it is working.
+
+## Use movement as confirmation
+
+A small scale change is often enough. Press down, release home. For more expressive interfaces, a letter can hop or a sticker can spring back into place. The key is keeping it short and repeatable.
+
+```tsx
+<motion.button
+  whileHover={{ scale: 1.03 }}
+  whileTap={{ scale: 0.96 }}
+  transition={{ type: "spring", stiffness: 420, damping: 26 }}
+>
+  Save changes
+</motion.button>
+```
+
+## Sound, light, and restraint
+
+Sound can be a lovely micro-interaction, but it should never be the only feedback. Colour alone also fails for people with colour-vision differences. Good micro-interactions layer shape, motion, and contrast so there is always a signal that works.
+
+The hardest part is restraint. Not everything should bounce. A page where every element wants attention feels noisy. Keep the playful interactions for the few places where delight earns its keep, and keep the rest calm and quick.

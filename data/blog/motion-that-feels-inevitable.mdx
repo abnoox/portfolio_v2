@@ -1,0 +1,47 @@
+---
+title: "Motion That Feels Inevitable"
+publishedAt: "2026-11-28"
+summary: "Good interface motion does not feel added on. It makes the change in state feel like it had to happen that way."
+image: "/blog/motion-that-feels-inevitable-cover.jpg"
+---
+
+Motion is the part of design that happens in time. A menu can appear in twenty different ways; only a few of them will feel like the menu simply arrived rather than as an event announcing itself.
+
+The goal for most product motion is not spectacle. It is comprehension. A small scale and fade tells you something has started. A spring back to rest tells you something has finished. When motion is clear, nobody notices it is there.
+
+<Image src="/blog/motion-that-feels-inevitable-inline.jpg" alt="A laptop keyboard lit in purple and orange" width={900} height={500} />
+
+## Duration scales with distance
+
+A common mistake is using one duration for everything. A tooltip forty pixels away can appear almost instantly. A bottom sheet crossing most of the screen needs more time, or it looks like it teleported.
+
+I like three rough buckets:
+
+- **Small feedback** — hover, press, toggle, under 160ms.
+- **Local transitions** — popovers, cards, tab reveals, around 200–320ms.
+- **Full-surface moves** — sheets, page transitions, 400ms and up.
+
+## Easing is a story
+
+An `ease-in` curve starts slow and ends fast, which can feel like something is being pulled away. `ease-out` starts fast and lands softly, which is why most entrances feel better with it. For elements that need a little personality, a light spring adds overshoot and settle without turning the interface into a toy.
+
+```tsx
+const transition = {
+  type: "spring",
+  stiffness: 320,
+  damping: 24,
+  mass: 0.55,
+};
+```
+
+The numbers matter less than consistency. When every small interaction uses the same physics, the interface starts to feel like a single physical place.
+
+## Motion should explain, not decorate
+
+Before adding an animation, ask what it explains. Does it show where an element came from? Does it show which direction a panel will leave? Does it confirm that a drag has returned home?
+
+The stickers on this page use motion as feedback for input. They lean toward the pointer, tilt with drag velocity, and spring back to their original position. None of this is necessary for the content, but it tells your hand that the page is listening.
+
+## Always offer stillness
+
+Some people prefer reduced motion, and some get motion sick from large transitions. Reduced-motion mode should still leave a clear, intentional state change — just a quieter one. Respecting the preference is not a technical checkbox. It is part of the motion design itself.

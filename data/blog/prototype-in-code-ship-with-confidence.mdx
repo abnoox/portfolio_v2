@@ -1,0 +1,38 @@
+---
+title: "Prototype in Code, Ship With Confidence"
+publishedAt: "2026-09-02"
+summary: "The fastest way to learn whether an interface works is not another static mockup. It is a small, honest prototype built from the same materials as production."
+image: "/blog/prototype-in-code-ship-with-confidence-cover.jpg"
+---
+
+Design mockups are great for exploring. They are bad at answering the questions that actually decide whether an interaction works: Does this feel right at 60 frames a second? Does the state change make sense? What happens when the content is twice as long as the placeholder?
+
+Building a prototype in code answers those questions earlier, when changing direction is still cheap.
+
+<Image src="/blog/prototype-in-code-ship-with-confidence-inline.jpg" alt="A desktop monitor showing an interface on a clean desk" width={900} height={500} />
+
+## Prototype the risky part, not the whole product
+
+A good prototype has a sharp question. "How does the bookshelf open on mobile?" "Does the sticker drag feel good?" "Can the editor handle a long article without becoming slow?" Build only enough surface to answer that question, then throw away what you learned — or keep the parts that earned their keep.
+
+## Use real materials
+
+The closer the prototype is to the final stack, the less surprising the handoff becomes. I like using the same type scale, spacing tokens, and motion settings in prototypes as in the product. When the prototype uses the real transitions library, you are already testing performance and feel.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<button onClick={() => setOpen((v) => !v)}>
+  {open ? "Close" : "Open"} panel
+</button>
+```
+
+That tiny component tells you more about keyboard handling and layout than a dozen static screens.
+
+## Set a budget before polish
+
+Prototypes are seductive. It is easy to spend a week polishing a page that is going to be deleted. Give each prototype a time box and a definition of done: what question is it answering, and what would make you confident enough to build the real thing?
+
+## What ships is what you learned
+
+Prototyping in code is not a shortcut around rigor. It is rigor applied earlier. The layout you ship will already have been squeezed at every breakpoint. The motion will already have been tested with real content. And the ideas that only looked good in a static file will not make it into production at all.

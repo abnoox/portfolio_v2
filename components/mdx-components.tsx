@@ -12,6 +12,7 @@ import Divider from "@/components/divider";
 import VideoDemo from "./video-demo";
 import VideoComponent from "./video-component";
 import Button from "./button";
+import { CodeBlock } from "./blog/code-block";
 
 const TweetEmbed = () => null;
 
@@ -66,6 +67,7 @@ const CustomLink = (props) => {
 
 const MDXComponents = {
   Image: MdxImage,
+  pre: CodeBlock,
   a: CustomLink,
   StepLarge,
   StepCheck,

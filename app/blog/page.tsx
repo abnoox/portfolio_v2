@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import Container from "@/components/container";
-import { Subheading } from "@/components/subheading";
-import { DottedSeparator } from "@/components/separator";
+import { WritingIntro } from "@/components/blog/writing-intro";
 import { BlogIndex, type BlogIndexPost } from "@/components/blog/blog-index";
 import { getAllFilesFrontMatter } from "@/lib/mdx";
 
 export const metadata: Metadata = {
-  title: "Blog - Abdullah (1xcoder)",
+  title: "Writing - Abdullah (Abnox)",
   description:
-    "Notes on web development, full-stack architecture, and lessons learned while building.",
+    "Notes on design engineering, interface craft, motion, accessibility, and building thoughtful digital products.",
   alternates: {
     canonical: "/blog",
   },
@@ -18,25 +16,18 @@ export default async function BlogPage() {
   const posts = (await getAllFilesFrontMatter("blog")) as BlogIndexPost[];
 
   return (
-    <section>
-      <Container className="min-h-screen">
-        <div className="flex flex-col gap-7 pt-8 md:pt-10">
-          <span className="text-foreground/45 font-mono text-[12px] font-medium tracking-[0.2em] uppercase">
-            WRITING
-          </span>
-          <p className="text-foreground text-base leading-relaxed">
-            Reflections, technical breakdowns, and deep dives into engineering and software architecture.
-          </p>
-          <p className="text-foreground/80 text-base leading-relaxed">
-            A journal of lessons learned, patterns discovered, and thoughts on building resilient digital systems.
-          </p>
+    <div className="home-grid-column">
+      <div className="grid-section hatch-strip" aria-hidden="true" />
+
+      <WritingIntro />
+
+      <div className="grid-section hatch-strip" aria-hidden="true" />
+
+      <section className="grid-section">
+        <div className="px-4 py-8 sm:px-6">
+          <BlogIndex posts={posts} />
         </div>
-        <DottedSeparator className="my-8" />
-        <BlogIndex posts={posts} />
-      </Container>
-      <Container>
-        <DottedSeparator className="my-8" />
-      </Container>
-    </section>
+      </section>
+    </div>
   );
 }
