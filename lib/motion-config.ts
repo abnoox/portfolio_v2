@@ -33,20 +33,20 @@ export const STAGGER_CONTAINER: Variants = {
   show: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.05,
+      staggerChildren: 0.045,
+      delayChildren: 0,
     },
   },
 };
 
 export const FADE_UP_VARIANT: Variants = {
-  hidden: { opacity: 0, y: 14 },
+  hidden: { opacity: 0, y: 16 },
   show: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.35,
-      ease: [0.25, 0.4, 0.25, 1] as const,
+      duration: 0.42,
+      ease: [0.16, 1, 0.3, 1] as const,
     },
   },
 };
