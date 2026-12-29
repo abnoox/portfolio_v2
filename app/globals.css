@@ -4402,3 +4402,8 @@ body {
     gap: 0.5rem;
   }
 }
+
+.stack-panel,
+.writing-card-shell {
+  contain: layout style;
+}

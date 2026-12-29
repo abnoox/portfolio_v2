@@ -103,7 +103,7 @@ export const ThingsIDo = () => (
     variants={STAGGER_CONTAINER}
     initial="hidden"
     whileInView="show"
-    viewport={{ once: true, amount: 0.2 }}
+    viewport={{ once: true, amount: "some" }}
     className="work-section"
   >
     <header className="work-header relative">

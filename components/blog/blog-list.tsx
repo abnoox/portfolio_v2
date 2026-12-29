@@ -137,7 +137,7 @@ export const BlogList = ({ posts }: { posts: Array<HomeBlogPost> }) => {
       variants={STAGGER_CONTAINER}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
       className="writing-section flex flex-col"
     >
       <div className="hatch-strip stack-hatch shrink-0" aria-hidden="true" />
